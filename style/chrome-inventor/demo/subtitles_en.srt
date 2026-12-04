@@ -1,0 +1,267 @@
+1
+00:00:00,000 --> 00:00:02,350
+If you poke a pinhole in a dark box,
+
+2
+00:00:02,560 --> 00:00:04,620
+light projects an upside down picture onto
+
+3
+00:00:04,620 --> 00:00:05,490
+the back wall.
+
+4
+00:00:05,940 --> 00:00:08,140
+It's a shame it vanishes when you move the
+
+5
+00:00:08,140 --> 00:00:08,650
+box.
+
+6
+00:00:08,900 --> 00:00:11,510
+So you tape light sensitive film inside.
+
+7
+00:00:11,820 --> 00:00:13,770
+Now the image stays forever.
+
+8
+00:00:14,120 --> 00:00:14,730
+Congratulations,
+
+9
+00:00:15,020 --> 00:00:17,530
+you've just invented the pinhole camera.
+
+10
+00:00:18,320 --> 00:00:19,810
+But now there's a problem.
+
+11
+00:00:19,960 --> 00:00:22,800
+A tiny hole lets in barely any light, so
+
+12
+00:00:22,800 --> 00:00:24,790
+photos take minutes and blur.
+
+13
+00:00:25,080 --> 00:00:27,500
+You widen the hole and add curved glass to
+
+14
+00:00:27,500 --> 00:00:29,140
+bend light into one sharp point.
+
+15
+00:00:29,140 --> 00:00:31,290
+Now it's bright and instant.
+
+16
+00:00:31,560 --> 00:00:32,770
+You called it the lens.
+
+17
+00:00:33,440 --> 00:00:35,660
+However, close things look blurry while
+
+18
+00:00:35,660 --> 00:00:37,170
+far things look sharp.
+
+19
+00:00:37,360 --> 00:00:39,710
+So you mount the glass in a screw tube,
+
+20
+00:00:39,900 --> 00:00:41,960
+twist it, the glass glides back and forth
+
+21
+00:00:41,960 --> 00:00:43,710
+and the picture snaps crisp.
+
+22
+00:00:43,960 --> 00:00:45,390
+You called it the focus ring.
+
+23
+00:00:45,900 --> 00:00:47,980
+Unfortunately, bright sunlight turns your
+
+24
+00:00:47,980 --> 00:00:49,290
+photo pure white.
+
+25
+00:00:49,580 --> 00:00:51,100
+Remembering your pinhole, you put
+
+26
+00:00:51,100 --> 00:00:53,540
+overlapping metal blades inside the lens
+
+27
+00:00:53,540 --> 00:00:55,510
+that pinch shut to block the glare.
+
+28
+00:00:55,780 --> 00:00:57,070
+You called it the aperture.
+
+29
+00:00:57,320 --> 00:00:59,090
+A new problem appears.
+
+30
+00:00:59,460 --> 00:01:02,110
+Light hits the film nonstop and ruins it.
+
+31
+00:01:02,240 --> 00:01:04,280
+So you put two black curtains right in
+
+32
+00:01:04,280 --> 00:01:05,110
+front of the film.
+
+33
+00:01:05,280 --> 00:01:07,360
+Press a button, one zips open and the
+
+34
+00:01:07,360 --> 00:01:09,570
+second races behind to shut light off.
+
+35
+00:01:09,760 --> 00:01:11,010
+You called it the shutter.
+
+36
+00:01:11,520 --> 00:01:13,440
+However, with the curtains closed, you're
+
+37
+00:01:13,440 --> 00:01:14,330
+aiming blind.
+
+38
+00:01:14,640 --> 00:01:16,800
+So you tilt a mirror behind the lens to
+
+39
+00:01:16,800 --> 00:01:18,230
+bounce light up to a window.
+
+40
+00:01:18,500 --> 00:01:20,280
+Press the button and it flips up out of
+
+41
+00:01:20,280 --> 00:01:22,110
+the way then snaps back down.
+
+42
+00:01:22,360 --> 00:01:24,980
+That slap is why cameras click clack and
+
+43
+00:01:24,980 --> 00:01:26,830
+why the viewfinder blinks black.
+
+44
+00:01:27,340 --> 00:01:29,400
+One catch, the mirror flips everything
+
+45
+00:01:29,400 --> 00:01:30,230
+backwards.
+
+46
+00:01:30,460 --> 00:01:32,860
+So you add a shaped glass block on top
+
+47
+00:01:32,860 --> 00:01:35,420
+that bounces the light twice sending it
+
+48
+00:01:35,420 --> 00:01:37,130
+straight out a rear peephole.
+
+49
+00:01:37,240 --> 00:01:38,950
+You called it the pentaprism.
+
+50
+00:01:39,300 --> 00:01:42,040
+One lens plus one reflecting mirror, a
+
+51
+00:01:42,040 --> 00:01:44,870
+single lens reflex or SLR.
+
+52
+00:01:45,640 --> 00:01:47,470
+Still, you only get one photo.
+
+53
+00:01:47,560 --> 00:01:50,280
+So you roll a 35mm strip between two
+
+54
+00:01:50,280 --> 00:01:52,740
+spools and add a thumb lever to drag fresh
+
+55
+00:01:52,740 --> 00:01:54,730
+film across and reset the shutter.
+
+56
+00:01:55,000 --> 00:01:56,610
+You called it the advance lever.
+
+57
+00:01:57,200 --> 00:01:59,410
+Now press the button, the mirror flips up,
+
+58
+00:01:59,480 --> 00:02:01,500
+the first curtain opens, light hits the
+
+59
+00:02:01,500 --> 00:02:03,800
+film, the second curtain shuts and the
+
+60
+00:02:03,800 --> 00:02:04,950
+mirror slaps down.
+
+61
+00:02:05,160 --> 00:02:06,610
+Flick the lever and repeat.
+
+62
+00:02:07,420 --> 00:02:09,360
+Finally, you seal everything inside a
+
+63
+00:02:09,360 --> 00:02:11,740
+black body with a silver top plate, a
+
+64
+00:02:11,740 --> 00:02:13,230
+button and a rewind crank.
+
+65
+00:02:14,080 --> 00:02:14,330
+Congratulations,
+
+66
+00:02:14,620 --> 00:02:17,360
+you have successfully invented the 35mm
+
+67
+00:02:17,360 --> 00:02:18,390
+SLR camera.

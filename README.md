@@ -1,2 +1,27 @@
 # Accidentally-Invented
-You accidentally invented script skeleton
+
+Skills for making **"How You Accidentally Invented X"** shorts: vertical, 3D, second-person build-up explainers. A real machine is rebuilt one problem at a time, and each fix creates the next problem.
+
+| Skill | What it's for |
+|---|---|
+| [`you-invented-it-script-guide.md`](you-invented-it-script-guide.md) | Writing the narration: the problem ladder, re-hooks, language and accuracy rules, output format and self-check. Give it to an LLM with a machine name. |
+| [`format/BREAKDOWN.md`](format/BREAKDOWN.md) | Why the viral reference short works (hook, problem cadence, red highlight, one continuous take, progress object, pacing, loudness) and the formula to reuse. |
+| [`style/chrome-inventor/`](style/chrome-inventor/STYLE.md) | The visual style. Polished chrome and matte black under a bright sky on a grid floor; the named part is the only red; one continuous camera. `STYLE.md` is the full style prompt, `CHANGES.md` records why each choice was made, and `demo/` is the complete source of the 35mm SLR film. |
+| [`production/RULES.md`](production/RULES.md) | Standing production rules: sourced facts, the voiceover always audible over SFX (with measured targets), the poster as a high-CTR thumbnail, on-screen text, rendering on an 8 GB machine, and the deliverables checklist. |
+| [`production/tools/thumb_example.py`](production/tools/thumb_example.py) | Example thumbnail compositor (the grand piano film's poster). |
+
+## Workflow
+
+1. **Script.** Write the narration with the script guide. Record the voiceover and transcribe it with word timings.
+2. **Treatment.** Plan the problem → fix chain, the progress object and the shot list in Chrome Inventor grammar. Research every part and write `FACTS.md` with sources.
+3. **Build.** Start from `style/chrome-inventor/demo/`. Model each part at its real dimensions, drive the motion from one master clock or a physics simulation, and turn the named part red as its name is spoken.
+4. **Sound.** Score bed, foley from the film's own events, real instrument samples where they fit. Follow the ducking rules and measure.
+5. **Render, master, verify.** Use a chunked single-browser render, master to −11 LUFS, run Whisper on the final file, and check for black frames.
+6. **Poster.** Make a designed thumbnail, not a still.
+
+The films are rendered in three.js with the [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) film library (MIT). `demo/build.sh` expects it at `$LIB` (default `~/lemo-opuscar`).
+
+## Films made with these skills
+- How You Accidentally Invented the 35mm SLR (the style's demo)
+- How You Accidentally Invented the Flush Toilet
+- How You Accidentally Invented the Grand Piano

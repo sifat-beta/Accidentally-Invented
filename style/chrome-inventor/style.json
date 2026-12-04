@@ -1,0 +1,12 @@
+{
+  "slug": "chrome-inventor",
+  "en": "Chrome Inventor",
+  "cn": "铬质发明家",
+  "based_on": "precise-mechanism",
+  "borrows": ["teardown"],
+  "size": "1080x1920",
+  "library_version": "439b98a",
+  "created": "2026-12-03",
+  "line": "A true mechanism invented one part at a time in polished chrome under a bright sky; the part being named glows the only red, and the camera never cuts.",
+  "line_cn": "在晴空下用铬质零件一件件“发明”出真实的机械：被点名的零件是画面里唯一的红色，镜头一镜到底。"
+}

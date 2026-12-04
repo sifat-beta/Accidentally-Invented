@@ -1,0 +1,8 @@
+# media that stays local: voice recordings, renders, fonts (fetch Inter + IBM Plex Mono, both OFL)
+*.wav
+*.mp3
+*.mp4
+*.ttf
+*.otf
+out/
+.DS_Store
