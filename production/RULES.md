@@ -33,7 +33,9 @@ The voice must be clearly audible over everything. In the flush-toilet film the 
   - noisy SFX: median about −30 dB or lower, worst window ≤ −14 dB;
   - music: median ≤ −20 dB;
   - foley and instrument notes: median ≤ −25 dB.
-- **Confirm with faster-whisper on the final mp4.** The transcript should match the script at ≥ 98%.
+- **Read the worst windows against the word timings.** The voice envelope is held for a moment after each word, so a "loud" window can fall in a sentence gap where nothing is being said. Only a loud window inside a word is a problem.
+- **Drive the foley from the film's own events.** Export every needle punch, hook catch, lever snap or key strike from the page (`window.EV` → `events.json`) and place one sound per event, so the sound is locked to the picture. Example: [`tools/build_audio_events_example.py`](tools/build_audio_events_example.py), from the lockstitch sewing machine film.
+- **Confirm with faster-whisper on the final mp4** ([`tools/whisper_check.py`](tools/whisper_check.py)). The transcript should match the script at ≥ 98%, and the mix should score the same as the dry voice.
 - **Master:** −11 LUFS integrated, true peak ≤ −1 dBTP.
 
 ## 3. The poster is a high-CTR thumbnail
@@ -48,7 +50,10 @@ The voice must be clearly audible over everything. In the flush-toilet film the 
 - **Safe zones:** keep the text out of the Shorts UI, the top ~8% and the bottom ~20%.
 - **Check it at feed size** (120–200 px wide) before delivering.
 
-Example compositor: [`tools/thumb_example.py`](tools/thumb_example.py), from the grand piano film.
+Example compositors: [`tools/thumb_example.py`](tools/thumb_example.py) (grand piano: "IT STARTED WITH / ONE WIRE") and [`tools/thumb_example_loop.py`](tools/thumb_example_loop.py) (lockstitch sewing machine: "IT STARTED WITH / ONE LOOP", the needle's first loop in the inset and the arrow ending on the needle).
+
+- **The inset must read on its own.** A thread lying across a bobbin didn't say "loop"; the loop bowing out beside the needle did. Pick the frame where the hook word is literally visible.
+- **The whole subject fits.** Check that nothing important (a hand wheel, a lid) is cropped at the frame edge.
 
 ## 4. On-screen text
 
@@ -61,9 +66,28 @@ Example compositor: [`tools/thumb_example.py`](tools/thumb_example.py), from the
 - **Pixel ratio 1** with post-processing `ssaa: 2`. Pixel ratio 2 × ssaa 2 allocates GBs and stalls the render.
 - **One browser** feeding **one** niced, 3-thread x264 encoder, in resumable 10 s chunks (`demo/render.mjs`). Several workers, each with its own encoder, starve the compositor and lose the render.
 - **The page loads once per render run.** If you fix the source mid-render, stop the render, delete the affected chunks and restart. Kept chunks are reused.
-- **Check free disk space** before rendering. A 146 s film at 60 fps takes about 17–20 min.
+- **Check free disk space** before rendering. A 146 s film at 60 fps takes about 17–20 min. The chunks, the joined video and the master each take about 170–200 MB; delete the chunks and the unmastered video once the master is verified.
+- **Check the whole film on contact sheets first** ([`tools/contact_sheet.sh`](tools/contact_sheet.sh)), then the key moments with stills at the film's own cameras. It is far cheaper than finding a bad shot in the render.
 
-## 6. Every film delivers
+## 6. The finish: high-contrast and glossy (the EEVEE look)
+
+The picture must look like a glossy Blender EEVEE render, like the typewriter reference: deep blacks, clipped whites, a saturated blue sky, crisp contact shadows and mirror chrome. The grand piano film came out flatter and hazier than the reference, which is where this rule comes from.
+
+- **Targets, measured on the reference's frames:** luma std .23–.29, 5th percentile .18–.29, 95th percentile .94–1.0. Measure stills with [`tools/luma_stats.py`](tools/luma_stats.py) before rendering. A low std or a 95th percentile below .9 means flat.
+- **A display-space grade after tone mapping** (a `ShaderPass` added after the composer's output pass):
+  - black point .045 and white point .90, so shadows go black and highlights clip;
+  - a smoothstep S-curve mixed in at .42;
+  - saturation × 1.12;
+  - a little vignette contrast (.1).
+- **Less haze:** push fog far out (start about 9 km in a millimetre world). Keep the hemisphere fill low (.3), so shadows stay dark.
+- **Harder shadows:** a small PCF radius (about 2.5); scale the key light, its shadow camera and its bias with the camera distance, so close-ups keep crisp contact shadows.
+- **Mirror chrome:** chrome roughness about .07, satin .2, brushed steel .28, with the environment at full strength. Cast iron is gloss black (clearcoat 1, roughness about .16).
+- **Something dark to reflect:** a mid-grey floor instead of near-white, and dark parts near the chrome. Large parts that would read as a sky-blue mirror (a slab, a bobbin case) get dark steel or gloss black instead.
+- **Thread and other thin white parts:** a faint warm self-glow (emissive about .2), with less environment reflection, so they stay white against blue chrome.
+- **Light every shot.** Under a plate or inside a body the key light is blocked: move the key's azimuth per shot (a camera key parameter) so the subject keeps a highlight side and a shadow side.
+- **Camera:** never fly through geometry between two shots. Cut instead, with two camera keys 0.01 s apart.
+
+## 7. Every film delivers
 
 All of these go in the film's folder:
 - `<film>.mp4`: 1080×1920, 60 fps, −11 LUFS;
@@ -80,4 +104,5 @@ All of these go in the film's folder:
 - the Whisper check;
 - no black frames;
 - no watermark strings in the files;
-- a contact sheet of the whole film.
+- a contact sheet of the whole film;
+- the luma stats of a few key frames against the finish targets.

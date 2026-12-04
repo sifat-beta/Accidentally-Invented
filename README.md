@@ -7,8 +7,8 @@ Skills for making **"How You Accidentally Invented X"** shorts: vertical, 3D, se
 | [`you-invented-it-script-guide.md`](you-invented-it-script-guide.md) | Writing the narration: the problem ladder, re-hooks, language and accuracy rules, output format and self-check. Give it to an LLM with a machine name. |
 | [`format/BREAKDOWN.md`](format/BREAKDOWN.md) | Why the viral reference short works (hook, problem cadence, red highlight, one continuous take, progress object, pacing, loudness) and the formula to reuse. |
 | [`style/chrome-inventor/`](style/chrome-inventor/STYLE.md) | The visual style. Polished chrome and matte black under a bright sky on a grid floor; the named part is the only red; one continuous camera. `STYLE.md` is the full style prompt, `CHANGES.md` records why each choice was made, and `demo/` is the complete source of the 35mm SLR film. |
-| [`production/RULES.md`](production/RULES.md) | Standing production rules: sourced facts, the voiceover always audible over SFX (with measured targets), the poster as a high-CTR thumbnail, on-screen text, rendering on an 8 GB machine, and the deliverables checklist. |
-| [`production/tools/thumb_example.py`](production/tools/thumb_example.py) | Example thumbnail compositor (the grand piano film's poster). |
+| [`production/RULES.md`](production/RULES.md) | Standing production rules: sourced facts, the voiceover always audible over SFX (with measured targets), the poster as a high-CTR thumbnail, on-screen text, rendering on an 8 GB machine, the high-contrast glossy finish, and the deliverables checklist. |
+| [`production/tools/`](production/tools/) | `thumb_example.py` and `thumb_example_loop.py`: thumbnail compositors (grand piano, lockstitch sewing machine). `build_audio_events_example.py`: score, foley driven by the film's own events, noisy-SFX bus and ducking, with measurements. `contact_sheet.sh`: whole-film contact sheets. `whisper_check.py`: the voice-clarity check. `luma_stats.py`: the finish check. |
 
 ## Workflow
 
@@ -25,3 +25,4 @@ The films are rendered in three.js with the [Lemo-Opuscar](https://github.com/le
 - How You Accidentally Invented the 35mm SLR (the style's demo)
 - How You Accidentally Invented the Flush Toilet
 - How You Accidentally Invented the Grand Piano
+- How You Accidentally Invented the Lockstitch Sewing Machine
