@@ -106,3 +106,20 @@ All of these go in the film's folder:
 - no watermark strings in the files;
 - a contact sheet of the whole film;
 - the luma stats of a few key frames against the finish targets.
+
+## 8. Cutaways and things that flow (from the fuel-nozzle film)
+
+When the mechanism is inside a body (valves, passages, a latch), show it as a **cutaway**: the front half of every housing removed at its mid-plane.
+- **One clipping plane per group** (`renderer.localClippingEnabled = true`; `new THREE.Plane(v3(0, 0, -1), c)` keeps z ≤ c). The nozzle, the tank and the filler neck each get their own plane, so each can open at its own beat. Animating `c` sweeps the cut open or closed, as when the shell seals everything at the end.
+- **Cut faces without booleans:** draw every cut solid twice, once with its normal material and once as a child mesh with `side: BackSide` and a flat `MeshBasicMaterial`. Through the cut, the inside of a wall shows as a flat section colour. Housings must be closed solids (lathe profiles wound one way, `ExtrudeGeometry`), and pipes need wall thickness.
+- **Make the section colour near-black** (`#1f2328`). The dark cut edges outline every part like a technical drawing. They also supply the deep blacks the finish needs in close-ups (§6): in the nozzle film, close-up luma std went from .17–.19 to .22–.25.
+- **Openings:** a pipe that joins a chamber needs a gap in the chamber wall. Use a sector lathe (`LatheGeometry(..., phiStart, phiLength)`) around the joint, or the fluid visibly passes through a wall.
+- **Moving solids** inside a cut housing (rods, pins, springs) can stay whole. Parts that hold something visible (a plunger with balls in it, a diaphragm) are cut too.
+- **A part that would float in front of the cut** (the third of three balls) is shown whole while it is introduced, then hidden at a camera cut.
+
+**Fluids as particles.** Fuel, air or water through passages: instanced spheres on a path, simulated at a fixed 120 Hz from t = 0, and re-simulated from 0 whenever time goes backwards. Every chunked render then gets the same frame. See [`tools/cutaway_flow_example.js`](tools/cutaway_flow_example.js).
+- **Speed comes from continuity:** v = Q / A(s). The path is resampled at 1 mm with an outer (and inner, for annuli) radius at each point. The fluid then slows in wide chambers and races through a throat by itself, at (r₁/r₂)² times the speed.
+- **Upstream conveyor:** fill the supply side uniformly in volume. A particle crossing the valve seat wraps back to the start and spawns a downstream particle. The downstream side keeps draining after the valve shuts, and a particle disappears when it reaches the fluid level.
+- **Slow motion** scales the simulation's time step (τ), not the keyed mechanism tracks, so the fluid drifts slowly while the parts move on their own slowed keys.
+- **The sound uses the same curves:** export flow, air, overflow and slow-motion amounts at 20 Hz as one event, and drive the noisy-bus fluid sounds from them. Clunks go where the computed valve lift reaches zero.
+- **Name the time-scaling in FACTS.md:** real fuel runs about 2.6 m/s in a nozzle spout and was drawn at 0.25 m/s.
