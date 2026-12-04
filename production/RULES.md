@@ -37,6 +37,8 @@ The voice must be clearly audible over everything. In the flush-toilet film the 
 - **Drive the foley from the film's own events.** Export every needle punch, hook catch, lever snap or key strike from the page (`window.EV` → `events.json`) and place one sound per event, so the sound is locked to the picture. Example: [`tools/build_audio_events_example.py`](tools/build_audio_events_example.py), from the lockstitch sewing machine film.
 - **Confirm with faster-whisper on the final mp4** ([`tools/whisper_check.py`](tools/whisper_check.py)). The transcript should match the script at ≥ 98%, and the mix should score the same as the dry voice.
 - **Master:** −11 LUFS integrated, true peak ≤ −1 dBTP.
+  - Measure the true peak on the **encoded AAC**, not the WAV. AAC encoding adds overshoot: the nozzle film's first master measured +0.1 dBTP after encoding.
+  - Limit at about −2.9 dBFS (`alimiter=limit=0.72`), then run up to three passes of measure → gain correction → re-encode until both targets hold. The nozzle film ended at −11.2 LUFS and −2.6 dBTP.
 
 ## 3. The poster is a high-CTR thumbnail
 
