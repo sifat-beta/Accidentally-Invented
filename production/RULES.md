@@ -88,6 +88,8 @@ The picture must look like a glossy Blender EEVEE render, like the typewriter re
 - **Thread and other thin white parts:** a faint warm self-glow (emissive about .2), with less environment reflection, so they stay white against blue chrome.
 - **Light every shot.** Under a plate or inside a body the key light is blocked: move the key's azimuth per shot (a camera key parameter) so the subject keeps a highlight side and a shadow side.
 - **Camera:** never fly through geometry between two shots. Cut instead, with two camera keys 0.01 s apart.
+- **Nothing between the lens and the subject.** In the seat-belt film the pillar, the headrest and the strap hid the retractor in four shots. Check every close-up for blockers. If the part sits against something big, move the part (the retractor went 120 mm outboard, which is also where a real B-pillar retractor sits) or choose a cut plane that faces the camera.
+- **Test stills at the full frame size** (`--size 1080x1920`). A smaller size crops the top-left of the frame instead of scaling it, and a crop looks like a camera bug.
 
 ## 7. Every film delivers
 
@@ -125,3 +127,31 @@ When the mechanism is inside a body (valves, passages, a latch), show it as a **
 - **Slow motion** scales the simulation's time step (τ), not the keyed mechanism tracks, so the fluid drifts slowly while the parts move on their own slowed keys.
 - **The sound uses the same curves:** export flow, air, overflow and slow-motion amounts at 20 Hz as one event, and drive the noisy-bus fluid sounds from them. Clunks go where the computed valve lift reaches zero.
 - **Name the time-scaling in FACTS.md:** real fuel runs about 2.6 m/s in a nozzle spout and was drawn at 0.25 m/s.
+
+## 9. No part ever passes through another (from the seat-belt film)
+
+The client rejected a film for overlapping 3D parts: "it cannot happen". Premium means every contact is real: a pawl touches the tooth it stops and never sinks into it.
+
+- **Tag every mesh with a solid key** (`userData.solid`, inherited from the nearest tagged parent). Thin open parts (a strap, a wire, a spring ribbon) set `userData.open`: they are tested against others, but nothing is tested against them.
+- **Sweep the whole film before rendering** with [`tools/clearance_sweep.mjs`](tools/clearance_sweep.mjs). It calls the page's `window.CLEAR(t)`, built on [`tools/clearance_example.js`](tools/clearance_example.js):
+  - it samples points 0.35 mm under each surface;
+  - it tests each point against every other solid by ray parity (3 rays, majority vote);
+  - it prints each pair with the sample count and a world position, and exits 1 if any frame fails.
+
+  Sweep every 0.5 s, then densely over fast action. It also flags a camera inside a part's bounds.
+- **Allow only true joints:** a shaft in its bore, a bolt in its hole, a strap wrapped round its bar. Joint zones (a shoulder, the lumbar) drop samples within a radius. Give those centres in **world** space, or they drift away when the parent moves.
+- **Solve contacts; never keyframe them:**
+  - 2D outline solvers (bisection on "clear / not clear") for the pawl against the ratchet, the lever against the pendulum head, the catch against its ring;
+  - a string-pull for straps, against exact signed-distance fields of the body and the seat, testing the strap's edges as well as its centre line.
+- **Extrude with `bevelOffset = -bevelSize`.** A bevel otherwise pushes every wall about 0.3 mm past the 2D outline the solver used, and solved contacts overlap by twice that.
+- **Gears:** give a rack backlash (about 0.25 mm) and a stub addendum (0.8 m) against a small pinion; pull the centre distance out by about 0.15 mm.
+- **Straps:**
+  - close the creases a strap could slip into: the bight between dummy and seat, the gap under the thighs, and the armpit (a capsule hugging the top of each upper arm). Inflate or fill these for the strap only;
+  - start a lap belt from a guide polyline that lies over the hips, so the solver can't find a path between the legs;
+  - cap each relaxation step (≤ 6 mm), so the string can't tunnel through a thin part;
+  - a strap that leaves a spool at an angle clips the frame's side plates. Turn it round a webbing guide bar at the frame's mouth first, as real retractors do.
+- **Moving parts land on clear paths** with no overshoot (ease-out only). A bouncy landing dips a part into its neighbour.
+  - Check the whole path, not just the end pose. The seat-belt film's pretensioner tube dropped from above, straight through the pinion. It now rises from below as a channel open toward the pinion.
+  - Fixed wires and pipes that end on a landing part connect only once that part has arrived.
+- **Scene keys can collide too:** a braking cart keyed to stop at x = 0 rolled 25 mm into the crash block. Check the end of every motion against its surroundings.
+
