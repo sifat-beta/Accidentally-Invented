@@ -88,6 +88,7 @@ The picture must look like a glossy Blender EEVEE render, like the typewriter re
 - **Thread and other thin white parts:** a faint warm self-glow (emissive about .2), with less environment reflection, so they stay white against blue chrome.
 - **Light every shot.** Under a plate or inside a body the key light is blocked: move the key's azimuth per shot (a camera key parameter) so the subject keeps a highlight side and a shadow side.
 - **Camera:** never fly through geometry between two shots. Cut instead, with two camera keys 0.01 s apart.
+- **A part hidden by its own neighbours:** draw the cover clear (glass, like a cassette cover) or lift it off for the shot as a cutaway, hidden and restored at camera cuts. List both in `FACTS.md`.
 - **Nothing between the lens and the subject.** In the seat-belt film the pillar, the headrest and the strap hid the retractor in four shots. Check every close-up for blockers. If the part sits against something big, move the part (the retractor went 120 mm outboard, which is also where a real B-pillar retractor sits) or choose a cut plane that faces the camera.
 - **Test stills at the full frame size** (`--size 1080x1920`). A smaller size crops the top-left of the frame instead of scaling it, and a crop looks like a camera bug.
 
@@ -149,6 +150,8 @@ The client rejected a film for overlapping 3D parts: "it cannot happen". Premium
   - close the creases a strap could slip into: the bight between dummy and seat, the gap under the thighs, and the armpit (a capsule hugging the top of each upper arm). Inflate or fill these for the strap only;
   - start a lap belt from a guide polyline that lies over the hips, so the solver can't find a path between the legs;
   - cap each relaxation step (≤ 6 mm), so the string can't tunnel through a thin part;
+  - a solved strap is a chain of points about 20 mm apart. Drawn as straight runs, it sags into a round body by L²/8R, 1–2 mm over a chest edge. Resample it finely, then push each point (centre and edges) back out along the field's gradient;
+  - the mesh smooths the strap's width direction, which can tilt an edge into a limb. Check the edges again on the final ribbon frames and push those points out;
   - a strap that leaves a spool at an angle clips the frame's side plates. Turn it round a webbing guide bar at the frame's mouth first, as real retractors do.
 - **Moving parts land on clear paths** with no overshoot (ease-out only). A bouncy landing dips a part into its neighbour.
   - Check the whole path, not just the end pose. The seat-belt film's pretensioner tube dropped from above, straight through the pinion. It now rises from below as a channel open toward the pinion.
