@@ -139,7 +139,8 @@ The client rejected a film for overlapping 3D parts: "it cannot happen". Premium
   - it tests each point against every other solid by ray parity (3 rays, majority vote);
   - it prints each pair with the sample count and a world position, and exits 1 if any frame fails.
 
-  Sweep every 0.5 s, then densely over fast action. It also flags a camera inside a part's bounds.
+  Sweep once at 1 s steps, in the background. It also flags a camera inside a part's bounds.
+- **Keep the check proportionate.** Fix what a viewer could see: hits deeper than about 1 mm, or many samples. Re-check only the fixed times. Chasing single-sample, sub-millimetre hits made the seat-belt film cost about 7× the tokens of earlier films for no visible gain. Review a film with one small contact sheet and one round of fixes.
 - **Allow only true joints:** a shaft in its bore, a bolt in its hole, a strap wrapped round its bar. Joint zones (a shoulder, the lumbar) drop samples within a radius. Give those centres in **world** space, or they drift away when the parent moves.
 - **Solve contacts; never keyframe them:**
   - 2D outline solvers (bisection on "clear / not clear") for the pawl against the ratchet, the lever against the pendulum head, the catch against its ring;
